@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Animation Pro</title>
+    <style>
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: sans-serif; 
+            -webkit-user-select: none; user-select: none;
+        }
+        
+        /* 1. Hình nền mây núi */
+        #bg { 
+            position: fixed; top:0; left:0; width: 100%; height: 100%; 
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2000') center/cover; 
+        }
+
+        /* 2. Icon App màu hồng */
+        #app-icon {
+            width: 80px; height: 80px; background: #ff416c; border-radius: 20px;
+            position: absolute; top: 200px; left: 50px; cursor: pointer;
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden; /* Ẩn chữ khi app chưa mở */
+        }
+
+        /* Khi app được mở rộng toàn màn hình */
+        .app-opened #app-icon {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh; border-radius: 0;
+            background: #ffffff; /* Nền trắng web */
+            cursor: default;
+        }
+
+        /* 3. THIẾT KẾ NỘI DUNG CHỮ - ĐÃ FIX CHE KHUẤT */
+        .app-content {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease 0.3s;
+            
+            /* Đẩy chữ xuống dưới để né camera nốt ruồi và thanh pin điện thoại */
+            margin-top: 60px; 
+            padding: 20px;
+            text-align: center;
+            color: #333333;
+        }
+
+        /* Hiện chữ khi app mở */
+        .app-opened .app-content {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .app-content h1 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #ff416c;
+        }
+
+        .app-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555555;
+            padding: 0 10px;
+        }
+
+        /* 4. Nút thoát hình VUÔNG BO TRÒN */
+        #nav-layer {
+            position: fixed; bottom: 20px; left: 0; width: 100%;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100; pointer-events: none;
+        }
+        
+        #home-bar {
+            width: 45px; height: 45px; 
+            background: rgba(0, 0, 0, 0.15); 
+            border-radius: 12px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+            cursor: pointer; 
+            opacity: 0; 
+            transition: opacity 0.4s ease; 
+            pointer-events: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .app-opened #home-bar { 
+            opacity: 1; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg"></div>
+
+    <div id="app-icon">
+        <div class="app-content">
+            <h1>Xin chào! 👋✨</h1>
+            <p>Đây là trang web đầu tiên mình làm, sẽ có sai sót, mong mọi người thông cảm nhé! ❤️</p>
+        </div>
+    </div>
+
+    <div id="nav-layer">
+        <div id="home-bar"></div>
+    </div>
+
+    <script>
+        const icon = document.getElementById('app-icon');
+        const homeBar = document.getElementById('home-bar');
+        const body = document.body;
+
+        // Mở app
+        icon.addEventListener('click', () => {
+            if(body.classList.contains('app-opened')) return; 
+            body.classList.add('app-opened');
+        });
+
+        // Đóng app
+        homeBar.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            body.classList.remove('app-opened');
+        });
+    </script>
+</body>
+</html>
